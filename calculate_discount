@@ -1,0 +1,54 @@
+def calculate_discount(price, discount_percent):
+    """
+    Calculate the final price after applying a discount.
+    
+    Args: 
+        price (float): The original price of the item
+        discount_percent (float): The discount percentage (e.g., 25 for 25%)
+    
+    Returns:
+        float: The final price after discount (if 20% or higher), otherwise original price
+    """
+    #args means argument
+    # Check if discount is 20% or higher
+    if discount_percent >= 20:
+        # Calculate discount amount
+        discount_amount = price * (discount_percent / 100)
+        # Calculate final price after discount
+        final_price = price - discount_amount
+        return final_price
+    else:
+        # Return original price if discount is less than 20%
+        return price
+   # test the function with different scenarios
+if __name__ == "__main__":
+    # Interactive user input section
+    print("=== Interactive Discount Calculator ===")
+    
+    try:
+        # Get user input
+        user_price = float(input("Enter the original price of the item: $"))
+        user_discount = float(input("Enter the discount percentage: "))
+        
+        # Calculate the final price using our function
+        final_price = calculate_discount(user_price, user_discount)
+        
+        # Display results with appropriate message
+        print(f"\nOriginal price: ${user_price:.2f}")
+        print(f"Discount percentage: {user_discount}%")
+        
+        if user_discount >= 20:
+            savings = user_price - final_price
+            print(f"Discount applied! You saved: ${savings:.2f}")
+            print(f"Final price: ${final_price:.2f}")
+        else:
+            print(f"Discount is less than 20%, so no discount was applied.")
+            print(f"Final price: ${final_price:.2f}")
+    except ValueError:
+        print("Error: Please enter valid numbers for price and discount percentage.")
+    except Exception as e:
+        print(f"An error occurred: {e}")
+            
+    
+        
+    
